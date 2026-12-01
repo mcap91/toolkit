@@ -1,0 +1,89 @@
+{
+  "banned_extensions": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".webp",
+    ".heic",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".mp4",
+    ".mov",
+    ".webm",
+    ".mkv",
+    ".m4a",
+    ".mp3",
+    ".wav",
+    ".ogg",
+    ".opus",
+    ".flac",
+    ".pdf",
+    ".sqlite",
+    ".sqlite3",
+    ".db",
+    ".pyc",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".zst",
+    ".zstd"
+  ],
+  "banned_paths": [
+    "*__pycache__/*",
+    "*.paths.json",
+    ".env",
+    ".env.*",
+    "*/.env",
+    "*/.env.*",
+    ".mcp.json",
+    ".claude/settings*.json",
+    "catalog/inbox.md",
+    "catalog/queue.json",
+    "catalog/state.json",
+    "catalog/process-log.jsonl",
+    "catalog/sources/*",
+    "catalog/runs/*",
+    "wiki/*",
+    ".agent-runs/*"
+  ],
+  "allowed_paths": [],
+  "max_file_bytes": 2000000,
+  "size_caps": [],
+  "banned_content": [
+    {
+      "name": "machine path",
+      "pattern": "/home/[A-Za-z0-9_-][A-Za-z0-9_.-]*/|/Users/[A-Za-z0-9_-][A-Za-z0-9_.-]*/|[A-Za-z]:\\\\+Users\\\\+[A-Za-z0-9_]",
+      "exempt_paths": []
+    },
+    {
+      "name": "private repository or data folder name",
+      "pattern": "toolkit-workbench|toolkit-pipeline|toolkit_data",
+      "exempt_paths": [
+        "packages/catalog-mcp/src/core/lint.ts",
+        "packages/catalog-mcp/__tests__/lint.test.ts",
+        "scripts/tracked_files_policy.json"
+      ]
+    },
+    {
+      "name": "hard-coded temp folder path",
+      "pattern": "(?m)(^|[\\s\"'=(`])/tmp/",
+      "exempt_paths": [
+        "catalog/*",
+        "packages/catalog-embedder/tests/fixtures/*",
+        "scripts/tracked_files_policy.json"
+      ]
+    },
+    {
+      "name": "id of a private planning record",
+      "pattern": "\\b(WK|DEC|IN|HO|SRC|PLN)-[0-9]{4}\\b",
+      "exempt_paths": [
+        "catalog/*",
+        "packages/catalog-embedder/tests/fixtures/*",
+        "skills/html-report/*",
+        "scripts/tracked_files_policy.json"
+      ]
+    }
+  ]
+}

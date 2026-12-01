@@ -1,0 +1,47 @@
+# Claude Code local config stays local
+.claude/
+.mcp.json
+
+# VS Code workspace
+*.code-workspace
+
+# Environment
+.env*
+
+# Python
+__pycache__/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Env files
+.env
+.env.*
+
+# Semantic search vectors (derived, rebuilt locally)
+catalog/.vectors.json
+
+# Third-party captures and media never enter this repo
+catalog/sources/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.heic
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.opus
+*.flac
+*.pdf
